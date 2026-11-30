@@ -74,7 +74,41 @@ F-BASE (agentic_ai): 9a6e0ca5951729b77ef35f47d2a6b047027f2d91
 
 ## R-02 controlled experiment (F-BASE vs. F-NEW)
 
-TODO
+Same task R-02, same HP-V1 Q-BASE input (`3ef8387`, clean, fresh isolated copy per run), same model
+`ollama / qwen3:4b` (temperature 0, json mode, max 3072 output tokens), PO cache off, same independent checks
+(`tests/r02/check_r02.py`, CRLF-fixed version for all runs). Experiment results are never merged into the customer product.
+
+| Metric | Baseline F-BASE `01b79f0c` (S7) | F-NEW run 1 `2462738c` | F-NEW run 2 `f9672685` |
+|---|---|---|---|
+| Machine / operator | baseline machine (Rafael's PC), Francisco | **Daniil's machine** (not the baseline machine) | baseline machine (Rafael's PC), directed by Francisco |
+| Factory input | `9a6e0ca` (F-BASE, clean) | `d1fe574` **+ uncommitted F-NEW** (dirty) | `070236e` (F-NEW #69–#71, clean) |
+| Test permission `allowed_test_paths` | – | `tests/` | `tests/` |
+| Agent wrote a test file | no (not possible) | **no** (`test_file: null`; agent notes claim it did) | **no** (`test_file: null`) |
+| R02-1…R02-6, R02-8 on agent output | passed | passed | passed |
+| **R02-7** (own test for the field) on agent output | **failed** | **failed** | **failed** |
+| Correction rounds | 0 | 1 (human asked for the test; round 1 still no test) | 0 |
+| LLM calls | 2 | 3 | 2 |
+| Agent seconds (PO + implementer + QA) | 177 s | 91 s | 91 s |
+| Agent credits | 3.85 | 4.04 (+5 %) | 2.99 (−22 %) |
+| Run duration incl. human wait | 554 s | 904 s | 185 s |
+| Human rework for R02-7 | ≈ 5 min (Francisco, test file 9 lines, `4fda164`) | none – run used as measurement only | ≈ 3 min (13:19–13:22, Francisco, rework `3611ce1`, same test as baseline) |
+| Result after rework | R02-1…8 passed, 154 product tests | – | R02-1…8 passed, 154 product tests |
+| Gate | approved (Francisco) | changes_requested → approved (Daniil) | approved (Francisco, empty comment) |
+| Raw data | `runs/quotation-02-r02/01b79f0c…`, `evidence/session-07/r02/` | `evidence/session-08/r02/run1-raw/`, `fnew-run1-agent-output.txt` | `runs/quotation-02-r02-fnew/f9672685…`, `fnew-run2-agent-output.txt`, `fnew-run2-after-rework.txt` |
+
+**Result against the hypothesis** (S7: R02-7 failed → passed on agent output, rework ≈ 5 min → 0, credits ≤ +20 %):
+**not confirmed.** Credits stayed within the limit (+5 % / −22 %), but in neither F-NEW run did the agent use the new
+permission, so R02-7 still failed and a human had to write the same test again (≈ 3 min instead of ≈ 5 min, because the
+test was already known – not an effect of F-NEW). QA stayed green without the task test, so the gate cannot see the gap.
+
+**Limits:** only 2 F-NEW runs; run 1 ran on an uncommitted Factory and on a different machine (not comparable with the
+baseline, kept as additional data). The permission was optional, and the small model (`qwen3:4b`) ignored it.
+The mocked Factory tests (`tests/factory/test_f_new_test_file.py`, PR #72, 75 passed) show the mechanism itself works
+and is fail-closed; the security review (Rafael) approved it. One-off improvement effort (F-NEW, tests, review) is
+booked separately under `FACTORY-S8`.
+
+**Decision proposal: adapt** – keep the safe mechanism, but make the test file mandatory when the brief requires a test
+(missing → `changes_requested`); not yet measured, to be checked in the next R-02 repeat. Final keep/adapt/revert decision: team.
 
 
 ## Nordwerk Check
@@ -97,8 +131,8 @@ TODO
 | Customer delivery `CUST-002`: CR-02 issue, impact analysis, brief `brief-t8.md`, demo | Francisco | `<X.XX>` h | `<XXX.XX>` |
 | Factory development `FACTORY-S8`: F-NEW implementation (`tests/` write capability), tag, ADR | Daniil | `<X.XX>` h | `<XXX.XX>` |
 | Review `FACTORY-S8`: security review of F-NEW permissions | Rafael | `<X.XX>` h | `<XXX.XX>` |
-| Customer delivery `CUST-002`: HP-V2 product tests (`Q01`–`Q14`, `E01`–`E10`) & final regression | Fatih | `<X.XX>` h | `<XXX.XX>` |
-| Factory development `FACTORY-S8`: mocked Factory tests for F-NEW | Fatih | `<X.XX>` h | `<XXX.XX>` |
+| Customer delivery `CUST-002`: HP-V2 product tests (`Q01`–`Q14`, `E01`–`E10`), CR-02 blocker analysis + CLI prep (product PR #15), final regression, tag `HP-V2` | Fatih | 1.05 h | 105.00 |
+| Factory development `FACTORY-S8`: mocked Factory tests for F-NEW (PR #72, incl. fail-closed fix), R-02 before/after table | Fatih | 1.05 h | 105.00 |
 | Customer delivery `CUST-002`: `HP-V1`/`HP-V2` tags, R-02 baseline run, fresh checkout test | Rafael | `<X.XX>` h | `<XXX.XX>` |
 | Customer delivery `CUST-002`: `evidence/session-08.md`, time tracking, R-02 table, `HANDOVER.md`, UI/JSON & Nordwerk checks | Caitlin | `<X.XX>` h | `<XXX.XX>` |
 | Review / Gate `CUST-002`: CR-02 gate reviews & Q06/Q10/Q11 explanation | Daniil + Francisco | `<X.XX>` h | `<XXX.XX>` |
