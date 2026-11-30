@@ -1,4 +1,4 @@
-Fresh checkout of tag HP-V2 – Fatih – 2026-11-30 16:32 (post-deadline)
+Fresh checkout of tag HP-V2 – Fatih – 2026-11-30 16:32
 commit: 5c74278
 git status (empty = clean):
 --- python -m pytest ---
