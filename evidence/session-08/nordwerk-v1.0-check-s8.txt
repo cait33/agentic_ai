@@ -1,0 +1,17 @@
+Nordwerk frozen state check – 13:46 30/11/2026
+
+Git check:
+
+tag v1.0 -> f1575ad7c802e7fbcff7d9cab23ea999fd532015
+HEAD     -> f1575ad7c802e7fbcff7d9cab23ea999fd532015
+git status (empty = unchanged):
+
+Product tests:
+............................................               [100%]
+44 passed in 0.19s
+
+Manual test:
+python -m http.server 8000 --directory site
+index.html loads
+en.html loads
+(checked by Caitlin, 13:49)
