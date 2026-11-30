@@ -159,3 +159,5 @@ date,task_id,actor_type,actor,quantity,unit,credits,notes
 2026-11-09,FACTORY-S8,human,Caitlin,0.75,hours,75.0,"[delivery] created and filled out most of the session 8 evidence file"
 2026-11-09,CUST-002,human,Caitlin,0.75,hours,75.0,"[delivery] wrote the handover file"
 2026-11-09,CUST-002,human,Caitlin,0.1,hours,10.0,"[review] manually tested the web ui and json for the HP-V2 website"
+2026-11-30,CUST-002,human,Francisco,0.2,hours,20.0,"[delivery] S6-S8 cost reconciliation in session-08.md, answer to question 3 (Factory investment for a third customer)"
+2026-11-30,CUST-002,human,Francisco,0.75,hours,75.0,"[delivery] S6-S8 cost reconciliation, Q3 answer, customer demo HP-V2"
