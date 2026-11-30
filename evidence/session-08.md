@@ -115,6 +115,14 @@ booked separately under `FACTORY-S8`.
 
 **Nordwerk frozen:** Fresh checkout of tag `v1.0` (`f1575ad`), `git status` clean, 44 passed, `index.html` + `en.html` load via `python -m http.server 8000 --directory site` (Caitlin, 13:46) – [`evidence/session-08/nordwerk-v1.0-check-s8.txt`](session-08/nordwerk-v1.0-check-s8.txt).
 
+## Nordwerk (`client-01-website`) vs. HansePack (`client-02-quotation`): Reused vs. Customer-Specific (Task 4)
+
+| Dimension | Reused from Nordwerk / Shared Factory | Remained Customer-Specific to HansePack (`client-02-quotation`) | Evidence                                                                                                                                                 |
+|---|---|---|----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Workflow & State Machine** | Same LangGraph delivery pipeline (`requirements` -> `implementation` -> `qa` with `correct_after_qa` up to `max_correction_rounds = 2` -> `human_gate`), plus `--verify-only` and `--record-result`. | Target artifact type and implementer adapter: static HTML (`site/index.html`, `web_implementer`) for Nordwerk vs. Python pricing/export modules (`quotation/pricing.py`, `quotation/export.py`, `backend_api_engineer`) for HansePack. | `src/agents/customer_workflow.py`, `projects/website-01.json`, `projects/quotation-02-r02*.json`                                                         |
+| **Human Gate & Release Controls** | Same release-gate invariant: agent `approved` is recommendation-only; `released` requires human `approved`, green QA, zero `release_blockers`, and matching artifact SHA-256 before and after review. | Domain-specific gate checks: browser visual/link inspection (`N-01`–`N-03`, `http://localhost:8000`) for Nordwerk vs. `git diff`, `pytest`, `calculation_note`, and `HP-V2` threshold edge cases (`Q06`, `Q09`, `Q10`, `Q11`) for HansePack. | `cli_decision`, `make_decision`, `release_blockers` in `customer_workflow.py`; `review-*.json`                                                           |
+| **Project Configuration & Isolation** | Same `ProjectConfig` loader (`projects/*.json`), isolated product checkouts/worktrees, and unified run evidence schema (`manifest.json`, `trace.jsonl`, `implementation-N.json`, `qa-round-N.json`, `review-N.json`, `logs/agent-runs.jsonl`). | Customer briefs, catalog/reference fixtures (`HansePack_Katalog.json`, `HansePack_Referenzfaelle.json`), test naming patterns (`ac\d{2}` vs. `hp_ac\d{2}`), and opt-in `allowed_test_paths: ["tests/"]` for R-02 `F-NEW`. | `src/factory/project.py`, `runs/quotation-02-r02-fnew/2462738c-c221-4ede-a0c6-ac785233e664`, `runs/quotation-02-t8/85e3d10e-be19-4265-b273-1a61d0507d4a` |
+| **Business & Pricing Logic** | None — zero Nordwerk domain rules were carried over; Nordwerk stayed frozen at tag `v1.0` (`f1575ad`, clean checkout, 44 tests passing). | Catalog SKU prices, volume discount tiers, `ROUND_HALF_UP` rounding, shipping rules (`HP-V1`: 50,000 ct threshold / 1,200 ct shipping -> `HP-V2`: 40,000 ct post-discount threshold / 1,500 ct shipping), `QuoteError` (`E01`–`E10`), and JSON `calculation_note`. | `quotation/pricing.py`, `quotation/export.py`, commit `5c74278d`, `evidence/session-08/nordwerk-v1.0-check-s8.txt`                                       |
 
 ## Cost
 
@@ -126,6 +134,20 @@ booked separately under `FACTORY-S8`.
 
 ### Session 08 Actuals
 
+| Category | Who | Quantity        | Credits          |
+| -------- | --- |-----------------|------------------|
+| Customer delivery `CUST-002`: CR-02 issue, impact analysis, brief `brief-t8.md`, demo | Francisco | `<X.XX>` h      | `<XXX.XX>`       |
+| Factory development `FACTORY-S8`: F-NEW implementation (`tests/` write capability), tag, ADR | Daniil | `0.35` h        | `35.00`          |
+| Review `FACTORY-S8`: security review of F-NEW permissions | Rafael | `<X.XX>` h      | `<XXX.XX>`       |
+| Customer delivery `CUST-002`: HP-V2 product tests (`Q01`–`Q14`, `E01`–`E10`), CR-02 blocker analysis + CLI prep (product PR #15), final regression, tag `HP-V2` | Fatih | 1.05 h          | 105.00           |
+| Factory development `FACTORY-S8`: mocked Factory tests for F-NEW (PR #72, incl. fail-closed fix), R-02 before/after table | Fatih | 1.05 h          | 105.00           |
+| Customer delivery `CUST-002`: `HP-V1`/`HP-V2` tags, R-02 baseline run, fresh checkout test | Rafael | `<X.XX>` h      | `<XXX.XX>`       |
+| Customer delivery `CUST-002`: `evidence/session-08.md`, time tracking, R-02 table, `HANDOVER.md`, UI/JSON & Nordwerk checks | Caitlin | `<X.XX>` h      | `<XXX.XX>`       |
+| Review / Gate `CUST-002`: CR-02 gate reviews & Q06/Q10/Q11 explanation | Daniil + Francisco | `0.25` h        | `50.00`          |
+| Agents `CUST-002` (R-02 F-BASE): run `<run-id-base>` (incl. any failed rounds) | – | `<N>` LLM calls | `<X.XX>`         |
+| Agents `CUST-002` (R-02 F-NEW): run `<run-id-new>` (incl. any failed rounds) | – | `<N>` LLM calls | `<X.XX>`         |
+| Agents `CUST-002`: failed / aborted runs in S8 (`<run-ids or "none">`) | – | `<N>` LLM calls | `<X.XX>`         |
+| CI / Automated checks | – | ``              | `<0.00 or X.XX>` |
 | Category | Who | Quantity | Credits |
 | -------- | --- | -------- | ------- |
 | Customer delivery `CUST-002`: S7 feedback correction (`ec8bbb0`), CR-02 impact analysis (issue #8), brief `brief-t8.md` + config | Francisco | 1.0 h | 100.00 |
