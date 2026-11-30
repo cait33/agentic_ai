@@ -19,15 +19,14 @@ Deliver the CR-02 change request (HP-V2 shipping rules) for HansePack (`client-0
 | 4 | Daniil | Answer with evidence which Nordwerk capability was actually reused and what work remained customer-specific |
 
 Only existing roles (`organization/roles.yaml`) were used; no new agents or roles.
-Merged without a second review: `[list PRs/branches or "none"]`; direct pushes to `main`: `[list commits or "none"]`. Reviewed by a second person: `[list PRs and reviewers]`.
 
 
 ## Repositories and commits
 
 | | Repository | From | To |
 |---|---|---|---|
-| Factory | https://github.com/cait33/agentic_ai | `d1fe574` (end of s7) | `TODO` (end of s8) |
-| HansePack product | https://github.com/franciscotbatista99/client-02-quotation | `3ef8387` (end of s7) | `TODO` (end of s8) |
+| Factory | https://github.com/cait33/agentic_ai | `d1fe574` (end of s7) | `25df160` (end of s8) |
+| HansePack product | https://github.com/franciscotbatista99/client-02-quotation | `3ef8387` (end of s7) | `68381f1` (end of s8) |
 | Nordwerk product (frozen) | https://github.com/franciscotbatista99/client-01-website | tag `v1.0` → `f1575ad` | unchanged |
 
 
@@ -70,6 +69,11 @@ F-BASE (agentic_ai): 9a6e0ca5951729b77ef35f47d2a6b047027f2d91
 - **Run 2 (released):** `85e3d10e-be19-4265-b273-1a61d0507d4a` — `round 0`, **201 passed / 0 failed** (`HP_AC01`–`HP_AC06`, `HP_AC08` all passed), PO cache hit (`1` agent call, `2.9101` credits, `195.82s` incl. gate wait).
 - **Artifact SHA-256 (`quotation/pricing.py`):** `3f8217478bee4fd5455f43c08ca721569654456883ab5787f826345c43b34843`
 - **Gate Review Note (Daniil):** Diff verified (shipping `1500` ct below `40000` ct goods net after discount, `0` from `40000` ct; `rule_version` updated to `HP-V2`; lines, discounts, rounding, `E01`–`E10`, and CLI unchanged). Verified edge cases: `Q06` (`45000` net -> `0` shipping, total `45000`), `Q09` (list `40000` but `36000` net -> `1500` shipping, total `37500`), `Q10` (`40000` net -> `0` shipping, total `40000`), `Q11` (`38750` net -> `1500` shipping, total `40250`).
+
+### Human Review
+Reviewer: Caitlin
+Web UI displays correct values
+JSON file is downloaded and displays correct values
 
 
 ## R-02 controlled experiment (F-BASE vs. F-NEW)
@@ -124,7 +128,7 @@ booked separately under `FACTORY-S8`.
 | **Project Configuration & Isolation** | Same `ProjectConfig` loader (`projects/*.json`), isolated product checkouts/worktrees, and unified run evidence schema (`manifest.json`, `trace.jsonl`, `implementation-N.json`, `qa-round-N.json`, `review-N.json`, `logs/agent-runs.jsonl`). | Customer briefs, catalog/reference fixtures (`HansePack_Katalog.json`, `HansePack_Referenzfaelle.json`), test naming patterns (`ac\d{2}` vs. `hp_ac\d{2}`), and opt-in `allowed_test_paths: ["tests/"]` for R-02 `F-NEW`. | `src/factory/project.py`, `runs/quotation-02-r02-fnew/2462738c-c221-4ede-a0c6-ac785233e664`, `runs/quotation-02-t8/85e3d10e-be19-4265-b273-1a61d0507d4a` |
 | **Business & Pricing Logic** | None — zero Nordwerk domain rules were carried over; Nordwerk stayed frozen at tag `v1.0` (`f1575ad`, clean checkout, 44 tests passing). | Catalog SKU prices, volume discount tiers, `ROUND_HALF_UP` rounding, shipping rules (`HP-V1`: 50,000 ct threshold / 1,200 ct shipping -> `HP-V2`: 40,000 ct post-discount threshold / 1,500 ct shipping), `QuoteError` (`E01`–`E10`), and JSON `calculation_note`. | `quotation/pricing.py`, `quotation/export.py`, commit `5c74278d`, `evidence/session-08/nordwerk-v1.0-check-s8.txt`                                       |
 
-## Cost
+## Costs
 
 ### Plan
 
@@ -142,13 +146,13 @@ booked separately under `FACTORY-S8`.
 | Customer delivery `CUST-002`: pre-flight, CR-02 runs, release commit `5c74278` | Rafael | 2.5 h | 250.00 |
 | Review `FACTORY-S8`: security review of F-NEW | Rafael | 1.25 h | 125.00 |
 | Factory development `FACTORY-S8`: F-NEW implementation (`tests/` write capability), tag, ADR | Daniil | 0.35 h        | 35.00          |
-| Review / Gate `CUST-002`: CR-02 gate reviews & Q06/Q10/Q11 explanation | Daniil + Francisco | 0.25 h        | 50.00          |
+| Review / Gate `CUST-002`: CR-02 gate reviews & Q06/Q10/Q11 explanation | Daniil + Francisco | 2 * 0.25 h        | 50.00          |
 | Customer delivery `CUST-002`: HP-V2 product tests, CLI prep PR #15, final regression, tag `HP-V2` | Fatih | 1.05 h | 105.00 |
 | Factory development `FACTORY-S8`: mocked F-NEW tests (PR #72), R-02 table | Fatih | 1.05 h | 105.00 |
-| Customer delivery `CUST-002`: `session-08.md`, UI/JSON review, `HANDOVER.md`, Nordwerk check | Caitlin | `<h>` | `<credits>` |
+| Customer delivery `CUST-002`: `session-08.md`, UI/JSON review, `HANDOVER.md`, Nordwerk check | Caitlin | 1.85 h | 185.00 |
 | Agents `CUST-002`: CR-02 runs `6d5226f6` + `d02db977` (failed, not released) + `85e3d10e` (released) | – | 4 LLM calls | 10.22 |
 | Agents R-02: F-NEW runs `2462738c` + `f9672685` | – | 5 LLM calls | 7.03 |
-| CI / Automated checks | – | ``              | `<0.00 or X.XX>` |
+| CI | – | 20 Factory CI runs on 30 Nov | `20.0` |
 
 ### S6–S8 Cumulative Cost & Budget Reconciliation
 
@@ -156,8 +160,13 @@ booked separately under `FACTORY-S8`.
 |---|---|---|---|---|---|---|---|---|
 | S6 | Customer switch + HP-V1 core (`Q01`, `Q03`, `E01`) | – (unbudgeted) | 11.25 h | 1125.00 | 3.95 | 0.00 | 1128.95 | n/a |
 | S7 | Full HP-V1 (`Q01`–`Q14`, `E01`–`E10`), Web UI, JSON export | 1600.00 | 5.55 h | 555.00 | 12.86 | 28.00 | 595.86 | −1004.14 (−62.8 %) |
-| S8 | CR-02 (`HP-V2`), R-02 experiment, handover | 600.00 | `<XX.XX>` h | `<XXXX.XX>` | `<XX.XX>` | `<X.XX>` | `<XXXX.XX>` | `<+/- XXX.XX>` (`<+/- X.X%>`) |
-| **Total S6–S8** | **All HansePack & Factory S6–S8 work** | **2200.00** (S7–S8) | **`<XX.XX>` h** | **`<XXXX.XX>`** | **`<XX.XX>`** | **`<X.XX>`** | **`<XXXX.XX>`** | **`<+/- XXX.XX>`** |
+| S8 | CR-02 (`HP-V2`), R-02 experiment, handover | 600.00 | 10.25 h | 1025.00 | 17.25 | 20.00 | 1062.25 | +462.25 (+77.0 %) |
+| **Total S6–S8** | **All HansePack & Factory S6–S8 work** | **2200.00** (S7–S8) | **27.05 h** | **2705.00** | **34.06** | **48.00** | **2787.06** | **−541.89** *(S7–S8)* / **+587.06** *(all)* |
 
-- **Allocation split (S6–S8):** Customer delivery & project switch (`CUST-002`): `<XXXX.XX>` credits (`<XX.XX>` h human + `<XX.XX>` agent) vs. reusable Factory engineering (`FACTORY-S6..S8`): `<XXXX.XX>` credits (`<XX.XX>` h human + `<XX.XX>` agent).
-- **Methodological note:** All figures are internal engineering effort credits (`100 credits/h` + LLM token credits)
+* **S8 Overrun (+462.25 credits / +77.0 % vs. 600.00 budget):**
+  * **High human labor share (1025.00 credits):** Human effort alone exceeded the entire S8 budget by $425.00$ credits. This was driven by parallel non-delivery workstreams booked into S8: internal Factory engineering (`FACTORY-S8`: $2.65\text{ h}$ / $265.00$ credits for F-NEW implementation, mocked tests, and security review), R-02 experiment execution and rework ($0.50\text{ h}$ / $50.00$ credits), and comprehensive handover/audit documentation (`HANDOVER.md`, `session-08.md`, S6–S8 reconciliation, and Nordwerk checks).
+  * **Multi-run agent retries:** CR-02 required three agent runs (`6d5226f6`, failed `d02db977`, and released `85e3d10e` totaling $10.22$ credits) alongside two R-02 agent runs (`2462738c` and `f9672685` totaling $7.03$ credits).
+* **Cumulative S7–S8 Net Variance (−541.89 credits / −24.6 % vs. 2200.00 budget):**
+  * Despite the S8 overrun, combined budgeted expenditure across S7 and S8 totaled **1658.11 credits** ($595.86 + 1062.25$) against the **2200.00 credit** allocation. The substantial underspend in S7 ($-1004.14$ credits) more than absorbed the S8 overrun.
+* **Total S6–S8 Spend vs. S7–S8 Budget (+587.06 credits / +26.7 %):**
+  * Including the unbudgeted S6 baseline ($1128.95$ credits, which covered initial customer onboarding/switching and core Factory setup) brings cumulative spend across all three sessions to **2787.06 credits**, exceeding the two-session (S7–S8) budget ceiling by $587.06$ credits.
