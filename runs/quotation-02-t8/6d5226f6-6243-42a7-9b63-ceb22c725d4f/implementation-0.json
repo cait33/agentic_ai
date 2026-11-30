@@ -1,0 +1,10 @@
+{
+  "status": "rejected",
+  "target_file": "quotation/pricing.py",
+  "artifact_sha256": null,
+  "test_file": null,
+  "test_sha256": null,
+  "entrypoint_name": null,
+  "notes": "",
+  "error": "Blocked import in generated code: 'sys'"
+}

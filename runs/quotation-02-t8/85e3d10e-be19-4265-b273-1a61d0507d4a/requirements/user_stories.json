@@ -1,0 +1,28 @@
+[
+  {
+    "id": "US1",
+    "description": "As a HansePack customer I want the shipping cost to be 1500 cents for goods net below 40000 cents so that I get accurate quotes",
+    "acceptance_criteria": [
+      {
+        "description": "Shipping cost is 1500 cents when goods net after discount < 40000 cents"
+      },
+      {
+        "description": "Shipping cost is 0 cents when goods net after discount >= 40000 cents"
+      }
+    ],
+    "backlog_value": 85
+  },
+  {
+    "id": "US2",
+    "description": "As a developer I want the rule version to default to HP-V2 and reject HP-V1 so that the system enforces the new pricing rule",
+    "acceptance_criteria": [
+      {
+        "description": "calculate_quote uses HP-V2 as default rule version"
+      },
+      {
+        "description": "HP-V1 raises QuoteError when used"
+      }
+    ],
+    "backlog_value": 80
+  }
+]

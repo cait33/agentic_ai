@@ -1,0 +1,22 @@
+[
+  {
+    "id": "R1",
+    "description": "Shipping cost calculation: 1500 cents if goods net after discount < 40000 cents, else 0 cents",
+    "is_met": false
+  },
+  {
+    "id": "R2",
+    "description": "Rule version HP-V2 must be the default and only accepted version in calculate_quote and CLI",
+    "is_met": false
+  },
+  {
+    "id": "R3",
+    "description": "All line values, discounts, and validations must remain unchanged from HP-V1",
+    "is_met": false
+  },
+  {
+    "id": "R4",
+    "description": "No changes to imports, error messages, or catalogue loading logic",
+    "is_met": false
+  }
+]

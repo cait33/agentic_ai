@@ -1,0 +1,18 @@
+{
+  "US1": [
+    {
+      "description": "Shipping cost is 1500 cents when goods net after discount < 40000 cents"
+    },
+    {
+      "description": "Shipping cost is 0 cents when goods net after discount >= 40000 cents"
+    }
+  ],
+  "US2": [
+    {
+      "description": "calculate_quote uses HP-V2 as default rule version"
+    },
+    {
+      "description": "HP-V1 raises QuoteError when used"
+    }
+  ]
+}

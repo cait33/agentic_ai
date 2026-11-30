@@ -1,0 +1,19 @@
+{
+  "task_id": "R-02",
+  "workflow_id": "f9672685-c1bd-4788-8382-fc83e2f0872d",
+  "run_id": "f9672685-c1bd-4788-8382-fc83e2f0872d",
+  "round": 0,
+  "reviewer": "Francisco",
+  "decision": "approved",
+  "comment": "",
+  "visually_checked": true,
+  "reviewed_file": "quotation/export.py",
+  "reviewed_artifact_sha256": "c8729467fad5adf8f64b8bf101dfd250fc9e121c00f7f8aded84a4e36af25bd6",
+  "tested_source_commit": "3ef83876d663b4ffb7222655c54fe7e4271973c2",
+  "agent_recommendation": "approved",
+  "current_artifact_sha256": "c8729467fad5adf8f64b8bf101dfd250fc9e121c00f7f8aded84a4e36af25bd6",
+  "release_status": "released",
+  "release_blockers": [],
+  "identity_assurance": "self_declared_course_review",
+  "decided_at_utc": "2026-11-30T11:54:54.452787+00:00"
+}
