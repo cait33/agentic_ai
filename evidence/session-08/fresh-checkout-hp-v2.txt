@@ -1,0 +1,12 @@
+Fresh checkout of tag HP-V2 – Fatih – 2026-11-30 16:32 (post-deadline)
+commit: 5c74278
+git status (empty = clean):
+--- python -m pytest ---
+201 passed in 0.66s
+--- web UI ---
+Nettobeträge – Lehrprojekt, kein verbindliches Angebot
+"rule_version": "HP-V2"
+"shipping_cents": 1500
+"total_cents": 17375
+{"error": "Quantity must be an integer between 1 and 10000 (got 0)."}
+no Factory, no LLM, no database used

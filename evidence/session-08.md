@@ -20,13 +20,20 @@ Deliver the CR-02 change request (HP-V2 shipping rules) for HansePack (`client-0
 
 Only existing roles (`organization/roles.yaml`) were used; no new agents or roles.
 
+**Review trail (S8).** Second-person reviews: CR-02 gate `85e3d10e` (Daniil), R-02 gates (Daniil run 1, Francisco run 2),
+security review of F-NEW (Rafael), human UI/JSON review of HP-V2 (Caitlin). All pull requests were merged by their author
+without a formal GitHub approval: Factory #69–#71, #74, #76 (Daniil), #72, #73, #75 (Fatih); product #14, #15, #16 (Fatih).
+Direct pushes to `main` without PR – Factory: `ec8bbb0`, `c89e968`, `c3c8291`, `4f0fe45`, `dffd2d8`, `841a7a0` (Francisco),
+`5f70a22`, `b9743f6`, `9ee0501` (Rafael), `9f9dbf3`, `a50be9a`, `690ca6c` (Caitlin); product: `5c74278` (Rafael, CR-02 result
+of run `85e3d10e`), `7a3636e`, `adc80e9` (Caitlin, handover). Post-deadline corrections after 15:00 are marked as such below.
+
 
 ## Repositories and commits
 
 | | Repository | From | To |
 |---|---|---|---|
 | Factory | https://github.com/cait33/agentic_ai | `d1fe574` (end of s7) | `25df160` (end of s8) |
-| HansePack product | https://github.com/franciscotbatista99/client-02-quotation | `3ef8387` (end of s7) | `68381f1` (end of s8) |
+| HansePack product | https://github.com/franciscotbatista99/client-02-quotation | `3ef8387` (end of s7) | `68381f1` (end of s8; after the release only docs changed) – **release = tag `HP-V2` → `5c74278`** |
 | Nordwerk product (frozen) | https://github.com/franciscotbatista99/client-01-website | tag `v1.0` → `f1575ad` | unchanged |
 
 
@@ -57,6 +64,9 @@ F-BASE (agentic_ai): 9a6e0ca5951729b77ef35f47d2a6b047027f2d91
 3. **Partial write order:** `write_new_test_file()` executes before `write_python_module()`; if module write fails, the newly created test file is not automatically rolled back. *Mitigation:* Run is marked `rejected` and never released; reviewer checks `git status`.
 
 
+#### Follow-up after the review (post-review changes, not covered by the range above)
+- #71 (Daniil) + #72 (Fatih): the agent may now rewrite **only its own, untracked** test file from an earlier round (fixes the correction loop). Overwrite is allowed only if `git ls-files --error-unmatch` explicitly reports "did not match" (`LC_ALL=C`); tracked files, a missing git repo or any git error still raise `FileExistsError` (fail closed). Covered by `tests/factory/test_f_new_test_file.py` + `test_f_new_test_task.py` (75 passed). This also resolves residual risk 1 for the same filename.
+
 ## CR-02 Execution & Release (`CUST-002` / `quotation-02-t8`)
 
 - **Operator:** *Rafael* | **Gate Reviewer:** Daniil
@@ -66,10 +76,19 @@ F-BASE (agentic_ai): 9a6e0ca5951729b77ef35f47d2a6b047027f2d91
   - Input commit (with V2 tests): `3308b87c729c029e21164a3e84c617a12e951a40`
   - Result commit (`HP-V2` release, fixes #8): `5c74278d3966c407fe271ce7f85e48cafc105374`
 - **Run 1 (escalated):** `6d5226f6-6243-42a7-9b63-ceb22c725d4f` — rejected at round 0 before write/QA due to AST safety block on existing CLI `import sys` (`"Blocked import in generated code: 'sys'"`); PO output cached.
+- **Run 1b (rejected, same cause):** `d02db977-fef7-4dea-b6f3-fbe1169091b8` (12:05 UTC, same input `4faef95`) — again `"Blocked import in generated code: 'sys'"`, not released. Root cause: `pricing.py` contained the CLI (`import sys`), and the Factory blocks `sys`, so every correct agent output was rejected.
+- **Human preparation before the successful run:** product PR #15 (Fatih) moved the CLI to `quotation/cli.py` (behaviour unchanged, +5 CLI tests; before the run 138 failed / 63 passed). The Factory policy was **not** loosened.
 - **Run 2 (released):** `85e3d10e-be19-4265-b273-1a61d0507d4a` — `round 0`, **201 passed / 0 failed** (`HP_AC01`–`HP_AC06`, `HP_AC08` all passed), PO cache hit (`1` agent call, `2.9101` credits, `195.82s` incl. gate wait).
 - **Artifact SHA-256 (`quotation/pricing.py`):** `3f8217478bee4fd5455f43c08ca721569654456883ab5787f826345c43b34843`
 - **Gate Review Note (Daniil):** Diff verified (shipping `1500` ct below `40000` ct goods net after discount, `0` from `40000` ct; `rule_version` updated to `HP-V2`; lines, discounts, rounding, `E01`–`E10`, and CLI unchanged). Verified edge cases: `Q06` (`45000` net -> `0` shipping, total `45000`), `Q09` (list `40000` but `36000` net -> `1500` shipping, total `37500`), `Q10` (`40000` net -> `0` shipping, total `40000`), `Q11` (`38750` net -> `1500` shipping, total `40250`).
 
+
+**Final regression on HP-V2 (Fatih, 13:28):** product `5c74278` → 201 passed, HP-AC08 43 passed, CLI Q12 = 17375 / HP-V2;
+Factory `5f70a22` → 75 passed – [`product-pytest.txt`](session-08/product-pytest.txt), [`factory-pytest.txt`](session-08/factory-pytest.txt).
+
+**Fresh checkout of tag `HP-V2` without Factory/LLM/DB (post-deadline, Fatih):** [`fresh-checkout-hp-v2.txt`](session-08/fresh-checkout-hp-v2.txt).
+
+**Release:** tag `HP-V2` → `5c74278` (set by Fatih 13:59, annotated).
 ### Human Review
 Reviewer: Caitlin
 Web UI displays correct values
@@ -111,8 +130,11 @@ The mocked Factory tests (`tests/factory/test_f_new_test_file.py`, PR #72, 75 pa
 and is fail-closed; the security review (Rafael) approved it. One-off improvement effort (F-NEW, tests, review) is
 booked separately under `FACTORY-S8`.
 
-**Decision proposal: adapt** – keep the safe mechanism, but make the test file mandatory when the brief requires a test
-(missing → `changes_requested`); not yet measured, to be checked in the next R-02 repeat. Final keep/adapt/revert decision: team.
+**Decision F-NEW: adapt.** Keep the mechanism (safe, tested: PR #72 75 passed, security review approved, off by default),
+but it had no measurable effect: in both runs `qwen3:4b` ignored the optional permission, R02-7 stayed red and human
+rework remained (≈ 5 → ≈ 3 min, because the test was already known). Next step (not done in S8): make the test file
+**mandatory** when the brief requires a test – missing test → `changes_requested` with clear feedback instead of a green QA –
+and repeat R-02 on Q-BASE to measure it. Until then `allowed_test_paths` stays disabled for customer projects.
 
 
 ## Nordwerk Check
@@ -127,6 +149,22 @@ booked separately under `FACTORY-S8`.
 | **Human Gate & Release Controls** | Same release-gate invariant: agent `approved` is recommendation-only; `released` requires human `approved`, green QA, zero `release_blockers`, and matching artifact SHA-256 before and after review. | Domain-specific gate checks: browser visual/link inspection (`N-01`–`N-03`, `http://localhost:8000`) for Nordwerk vs. `git diff`, `pytest`, `calculation_note`, and `HP-V2` threshold edge cases (`Q06`, `Q09`, `Q10`, `Q11`) for HansePack. | `cli_decision`, `make_decision`, `release_blockers` in `customer_workflow.py`; `review-*.json`                                                           |
 | **Project Configuration & Isolation** | Same `ProjectConfig` loader (`projects/*.json`), isolated product checkouts/worktrees, and unified run evidence schema (`manifest.json`, `trace.jsonl`, `implementation-N.json`, `qa-round-N.json`, `review-N.json`, `logs/agent-runs.jsonl`). | Customer briefs, catalog/reference fixtures (`HansePack_Katalog.json`, `HansePack_Referenzfaelle.json`), test naming patterns (`ac\d{2}` vs. `hp_ac\d{2}`), and opt-in `allowed_test_paths: ["tests/"]` for R-02 `F-NEW`. | `src/factory/project.py`, `runs/quotation-02-r02-fnew/2462738c-c221-4ede-a0c6-ac785233e664`, `runs/quotation-02-t8/85e3d10e-be19-4265-b273-1a61d0507d4a` |
 | **Business & Pricing Logic** | None — zero Nordwerk domain rules were carried over; Nordwerk stayed frozen at tag `v1.0` (`f1575ad`, clean checkout, 44 tests passing). | Catalog SKU prices, volume discount tiers, `ROUND_HALF_UP` rounding, shipping rules (`HP-V1`: 50,000 ct threshold / 1,200 ct shipping -> `HP-V2`: 40,000 ct post-discount threshold / 1,500 ct shipping), `QuoteError` (`E01`–`E10`), and JSON `calculation_note`. | `quotation/pricing.py`, `quotation/export.py`, commit `5c74278d`, `evidence/session-08/nordwerk-v1.0-check-s8.txt`                                       |
+
+### Third customer: which Factory investment do we keep? (Task 4, question 3)
+Keep:
+1. **Workflow + human gate + release blockers** – blocked every wrong or incomplete delivery we tried (S7 fault run `991c4f06`, CR-02 `sys` rejections `6d5226f6`/`d02db977`) and released only green, human-reviewed results.
+2. **Project config per customer** – a new customer or change request = config + brief (`quotation-02-t8.json`), no workflow code.
+3. **Tests written by humans before the run** – made CR-02 measurable (138 failed before, 201 passed after) and exposed the `sys` blocker before the release.
+4. **Manifest + `--record-result` + cost rows per run** – every release traceable to run, commit, reviewer and credits.
+
+Adapt: **F-NEW** (see R-02 decision above). Not as-is: the AST block list as a hard blocker for existing product code
+(`sys` in a CLI) – keep CLIs out of agent-written modules, or allow imports per project only after a security review.
+Note: Nordwerk and HansePack are different products; we compare no savings between them and claim no causal effect.
+
+### True status (HP-AC09)
+- **Technical:** released – tag `HP-V2` → `5c74278`, CR-02 run `85e3d10e` (gate approved by Daniil), 201 product tests passed, fresh checkout of `HP-V2` passed without Factory/LLM/DB.
+- **Customer acceptance:** **pending** – the release was demonstrated in the customer demo on 30.11.; no formal acceptance by the customer is recorded in this repository.
+- Handover: `HANDOVER.md` in `client-02-quotation`.
 
 ## Costs
 
