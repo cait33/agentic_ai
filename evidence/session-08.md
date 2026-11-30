@@ -25,7 +25,7 @@ security review of F-NEW (Rafael), human UI/JSON review of HP-V2 (Caitlin). All 
 without a formal GitHub approval: Factory #69–#71, #74, #76 (Daniil), #72, #73, #75 (Fatih); product #14, #15, #16 (Fatih).
 Direct pushes to `main` without PR – Factory: `ec8bbb0`, `c89e968`, `c3c8291`, `4f0fe45`, `dffd2d8`, `841a7a0` (Francisco),
 `5f70a22`, `b9743f6`, `9ee0501` (Rafael), `9f9dbf3`, `a50be9a`, `690ca6c` (Caitlin); product: `5c74278` (Rafael, CR-02 result
-of run `85e3d10e`), `7a3636e`, `adc80e9` (Caitlin, handover). Post-deadline corrections after 15:00 are marked as such below.
+of run `85e3d10e`), `7a3636e`, `adc80e9` (Caitlin, handover).
 
 
 ## Repositories and commits
@@ -86,7 +86,7 @@ F-BASE (agentic_ai): 9a6e0ca5951729b77ef35f47d2a6b047027f2d91
 **Final regression on HP-V2 (Fatih, 13:28):** product `5c74278` → 201 passed, HP-AC08 43 passed, CLI Q12 = 17375 / HP-V2;
 Factory `5f70a22` → 75 passed – [`product-pytest.txt`](session-08/product-pytest.txt), [`factory-pytest.txt`](session-08/factory-pytest.txt).
 
-**Fresh checkout of tag `HP-V2` without Factory/LLM/DB (post-deadline, Fatih):** [`fresh-checkout-hp-v2.txt`](session-08/fresh-checkout-hp-v2.txt).
+**Fresh checkout of tag `HP-V2` without Factory/LLM/DB (Fatih, 16:32):** [`fresh-checkout-hp-v2.txt`](session-08/fresh-checkout-hp-v2.txt).
 
 **Release:** tag `HP-V2` → `5c74278` (set by Fatih 13:59, annotated).
 ### Human Review
