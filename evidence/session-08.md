@@ -128,25 +128,26 @@ booked separately under `FACTORY-S8`.
 
 | Category | Who | Quantity | Credits |
 | -------- | --- | -------- | ------- |
-| Customer delivery `CUST-002`: CR-02 issue, impact analysis, brief `brief-t8.md`, demo | Francisco | `<X.XX>` h | `<XXX.XX>` |
-| Factory development `FACTORY-S8`: F-NEW implementation (`tests/` write capability), tag, ADR | Daniil | `<X.XX>` h | `<XXX.XX>` |
-| Review `FACTORY-S8`: security review of F-NEW permissions | Rafael | `<X.XX>` h | `<XXX.XX>` |
-| Customer delivery `CUST-002`: HP-V2 product tests (`Q01`–`Q14`, `E01`–`E10`), CR-02 blocker analysis + CLI prep (product PR #15), final regression, tag `HP-V2` | Fatih | 1.05 h | 105.00 |
-| Factory development `FACTORY-S8`: mocked Factory tests for F-NEW (PR #72, incl. fail-closed fix), R-02 before/after table | Fatih | 1.05 h | 105.00 |
-| Customer delivery `CUST-002`: `HP-V1`/`HP-V2` tags, R-02 baseline run, fresh checkout test | Rafael | `<X.XX>` h | `<XXX.XX>` |
-| Customer delivery `CUST-002`: `evidence/session-08.md`, time tracking, R-02 table, `HANDOVER.md`, UI/JSON & Nordwerk checks | Caitlin | `<X.XX>` h | `<XXX.XX>` |
-| Review / Gate `CUST-002`: CR-02 gate reviews & Q06/Q10/Q11 explanation | Daniil + Francisco | `<X.XX>` h | `<XXX.XX>` |
-| Agents `CUST-002` (R-02 F-BASE): run `<run-id-base>` (incl. any failed rounds) | – | `<N>` LLM calls | `<X.XX>` |
-| Agents `CUST-002` (R-02 F-NEW): run `<run-id-new>` (incl. any failed rounds) | – | `<N>` LLM calls | `<X.XX>` |
-| Agents `CUST-002`: failed / aborted runs in S8 (`<run-ids or "none">`) | – | `<N>` LLM calls | `<X.XX>` |
-| CI / Automated checks | – | `` | `<0.00 or X.XX>` |
+| Customer delivery `CUST-002`: S7 feedback correction (`ec8bbb0`), CR-02 impact analysis (issue #8), brief `brief-t8.md` + config | Francisco | 1.0 h | 100.00 |
+| R-02 (separate): F-NEW run `f9672685` – gate, `check_r02`, rework, evidence | Francisco | 0.5 h | 50.00 |
+| Customer delivery `CUST-002`: S6–S8 cost reconciliation, answer to question 3 | Francisco | 0.2 h | 20.00 |
+| Customer delivery `CUST-002`: pre-flight, CR-02 runs, release commit `5c74278` | Rafael | 2.5 h | 250.00 |
+| Review `FACTORY-S8`: security review of F-NEW | Rafael | 1.25 h | 125.00 |
+| R-02 (separate): F-NEW implementation + tests, run `2462738c`, tag, ADR | Daniil | 0.35 h | 35.00 |
+| Review `CUST-002`: CR-02 gate + Q06/Q10/Q11, reuse analysis | Daniil | 0.25 h | 25.00 |
+| Customer delivery `CUST-002`: HP-V2 product tests, CLI prep PR #15, final regression, tag `HP-V2` | Fatih | 1.05 h | 105.00 |
+| Factory development `FACTORY-S8`: mocked F-NEW tests (PR #72), R-02 table | Fatih | 1.05 h | 105.00 |
+| Customer delivery `CUST-002`: `session-08.md`, UI/JSON review, `HANDOVER.md`, Nordwerk check | Caitlin | `<h>` | `<credits>` |
+| Agents `CUST-002`: CR-02 runs `6d5226f6` + `d02db977` (failed, not released) + `85e3d10e` (released) | – | 4 LLM calls | 10.22 |
+| Agents R-02: F-NEW runs `2462738c` + `f9672685` | – | 5 LLM calls | 7.03 |
+| CI | – | `<N runs on 30 Nov>` | `<N>` |
 
 ### S6–S8 Cumulative Cost & Budget Reconciliation
 
 | Session | Scope | Planned Budget (credits) | Human Hours | Human Credits | Agent Credits | CI Credits | Actual Total (credits) | Budget Deviation |
 |---|---|---|---|---|---|---|---|---|
 | S6 | Customer switch + HP-V1 core (`Q01`, `Q03`, `E01`) | – (unbudgeted) | 11.25 h | 1125.00 | 3.95 | 0.00 | 1128.95 | n/a |
-| S7 | Full HP-V1 (`Q01`–`Q14`, `E01`–`E10`), Web UI, JSON export | 1600.00 | `<XX.XX>` h | `<XXXX.XX>` | `<XX.XX>` | `<X.XX>` | `<XXXX.XX>` | `<+/- XXX.XX>` (`<+/- X.X%>`) |
+| S7 | Full HP-V1 (`Q01`–`Q14`, `E01`–`E10`), Web UI, JSON export | 1600.00 | 5.55 h | 555.00 | 12.86 | 28.00 | 595.86 | −1004.14 (−62.8 %) |
 | S8 | CR-02 (`HP-V2`), R-02 experiment, handover | 600.00 | `<XX.XX>` h | `<XXXX.XX>` | `<XX.XX>` | `<X.XX>` | `<XXXX.XX>` | `<+/- XXX.XX>` (`<+/- X.X%>`) |
 | **Total S6–S8** | **All HansePack & Factory S6–S8 work** | **2200.00** (S7–S8) | **`<XX.XX>` h** | **`<XXXX.XX>`** | **`<XX.XX>`** | **`<X.XX>`** | **`<XXXX.XX>`** | **`<+/- XXX.XX>`** |
 
