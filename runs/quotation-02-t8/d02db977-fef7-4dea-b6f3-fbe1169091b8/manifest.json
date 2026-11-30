@@ -1,0 +1,77 @@
+{
+  "run_id": "d02db977-fef7-4dea-b6f3-fbe1169091b8",
+  "workflow_id": "d02db977-fef7-4dea-b6f3-fbe1169091b8",
+  "project_id": "quotation-02-t8",
+  "customer": "HansePack Handelsgesellschaft (fiktiv)",
+  "customer_task_id": "CUST-002",
+  "issue": "https://github.com/franciscotbatista99/client-02-quotation/issues/8",
+  "product_repo": "https://github.com/franciscotbatista99/client-02-quotation",
+  "product_path": "C:\\Users\\Utilizador\\client-02-quotation",
+  "factory_input_commit": "070236ee041ea08556fa5d267a48079a491f4366",
+  "factory_dirty_at_start": true,
+  "product_input_commit": "4faef952c060f94912c0b915eb9edaaa87985906",
+  "product_dirty_at_start": false,
+  "product_result_commit": null,
+  "llm_provider": "ollama",
+  "llm_model": "qwen3:4b",
+  "llm_settings": {
+    "temperature": 0.0,
+    "json_mode": true,
+    "reasoning": false,
+    "max_output_tokens_implementer": 3072
+  },
+  "mode": "full",
+  "implementer_mode": "python_module",
+  "po_cache": {
+    "enabled": true,
+    "hit": true,
+    "key": "ff3cae51e90563f383ceea199da0c9a7b83d0fb33f624f87752f91ab09f7391f",
+    "cache_file": "state\\po-cache\\quotation-02-t8\\ff3cae51e90563f383ceea199da0c9a7b83d0fb33f624f87752f91ab09f7391f.json",
+    "source_run_id": "6d5226f6-6243-42a7-9b63-ceb22c725d4f"
+  },
+  "agents": [
+    "product-owner-agent",
+    "backend-api-agent",
+    "qa-agent"
+  ],
+  "steps": [
+    "requirements",
+    "implementation",
+    "human_gate"
+  ],
+  "correction_rounds": 0,
+  "max_correction_rounds": 2,
+  "history": [],
+  "errors": [],
+  "target_file": "quotation/pricing.py",
+  "allowed_test_paths": [],
+  "final_artifact_sha256": null,
+  "generated_test_file": null,
+  "generated_test_sha256": null,
+  "criteria_product_check": {
+    "HP_AC06": "not_checked",
+    "HP_AC01": "not_checked",
+    "HP_AC02": "not_checked",
+    "HP_AC03": "not_checked",
+    "HP_AC04": "not_checked",
+    "HP_AC08": "not_checked",
+    "HP_AC05": "not_checked"
+  },
+  "release_status": "not_released",
+  "release_blockers": [
+    "human decision: escalate_to_human",
+    "implementation status: rejected",
+    "product check not green: verdict=None, failed=None, errors=None, tests=[]"
+  ],
+  "agent_recommendation": "escalate_to_human",
+  "human_decision": "escalate_to_human",
+  "reviewer": "Daniil",
+  "decided_at_utc": "2026-11-30T12:11:56.235445+00:00",
+  "agent_calls": 1,
+  "agent_credits": 3.1358,
+  "token_usage_complete": true,
+  "started_at_utc": "2026-11-30T12:05:40.752684+00:00",
+  "duration_seconds_incl_human_wait": 375.5072,
+  "trace_file": "trace.jsonl",
+  "manual_interventions": []
+}

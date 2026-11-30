@@ -1,0 +1,23 @@
+{
+  "task_id": "CUST-002",
+  "workflow_id": "d02db977-fef7-4dea-b6f3-fbe1169091b8",
+  "run_id": "d02db977-fef7-4dea-b6f3-fbe1169091b8",
+  "round": 0,
+  "reviewer": "Daniil",
+  "decision": "escalate_to_human",
+  "comment": "configuration problems",
+  "visually_checked": false,
+  "reviewed_file": "quotation/pricing.py",
+  "reviewed_artifact_sha256": null,
+  "tested_source_commit": "4faef952c060f94912c0b915eb9edaaa87985906",
+  "agent_recommendation": "escalate_to_human",
+  "current_artifact_sha256": "15fbbaa9b7b64bcf66221cc3d12edf9d7bf1fdb13124e3677272cc0734ebe315",
+  "release_status": "not_released",
+  "release_blockers": [
+    "human decision: escalate_to_human",
+    "implementation status: rejected",
+    "product check not green: verdict=None, failed=None, errors=None, tests=[]"
+  ],
+  "identity_assurance": "self_declared_course_review",
+  "decided_at_utc": "2026-11-30T12:11:56.235445+00:00"
+}

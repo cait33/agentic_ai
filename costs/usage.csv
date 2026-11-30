@@ -143,4 +143,12 @@ date,task_id,actor_type,actor,quantity,unit,credits,notes
 2026-11-23,CUST-002,agent,qa-agent,0.9078,seconds,0.0091,"[agent] verify-only run fd84928a on product c8d80e3: 97 passed / 0 failed, 0 LLM calls, released (S7 feedback)"
 2026-11-23,CUST-002,human,Francisco,0.35,hours,35.0,"[delivery/review] evidence index skeleton (0.15 h) + review/merge PR #10 and #62, gate of export run d9c8a2eb incl. UI review (0.2 h) (S7 feedback)"
 2026-11-23,FACTORY-S7,human,Francisco,0.15,hours,15.0,"[review] review/merge PR #59 (0.05 h) + fault case pair session, gates 991c4f06 and bcae3e2c, merge PR #60 (0.1 h) (S7 feedback)"
-
+2026-11-30,CUST-002,human,Rafael,0.75,hours,75.0,"[delivery] S8 pre-flight and environment setup: verified Q-BASE/F-BASE baselines, cleaned branches/logs, resolved Windows pytest TEMP permission issue, and validated quotation-02-t8 config"
+2026-11-30,FACTORY-S8,human,Rafael,1.25,hours,125.0,"[review] security review of F-NEW allowed_test_paths (9a6e0ca..807f19e: project.py, backend_api_engineer.py, customer_workflow.py), verified deterministic path/filename/immutability/AST controls and documented residual risks"
+2026-11-30,CUST-002,human,Rafael,1.75,hours,175.0,"[delivery] CR-02 (quotation-02-t8): operated run 6d5226f6, diagnosed AST 'sys' import block on CLI and proposed Factory fix, operated run 85e3d10e after fix (round 0, 201/201 passed, released), coordinated Daniil gate review, pushed HP-V2 commit 5c74278d (fixes #8), and ran record-result"
+2026-11-30,CUST-002,agent,customer-workflow,585.8,seconds,10.2234,"[agent] CR-02 runs 6d5226f6 + d02db977 (implementer output rejected, not_released) + 85e3d10e (released, product 5c74278); 4 LLM calls"
+2026-11-30,R-02,agent,customer-workflow,182.0,seconds,7.0253,"[agent] R-02 F-NEW runs 2462738c (Daniil) + f9672685 (Francisco): no test generated, R02-7 failed; 5 LLM calls"
+2026-11-30,CUST-002,human,Francisco,1.0,hours,100.0,"[delivery] S7 feedback correction (ec8bbb0) + CR-02 impact analysis issue #8, brief + config (c89e968)"
+2026-11-30,R-02,human,Francisco,0.5,hours,50.0,"[r02] R-02 F-NEW run f9672685 on baseline machine (Rafael's PC): Rafael typed the commands as directed by Francisco; gate decision, check_r02, rework 3 min and evidence by Francisco"
+2026-11-30,R-02,human,Daniil,0.35,hours,35.0,"[r02] implemented test_f_new_test_task.py (3/3 passed), ran F-NEW worktree run 2462738c (round 0 -> changes_requested -> round 1 -> approved, 153/153 passed), ran check_r02.py, and committed F-NEW + tag F-NEW + ADR 0008"
+2026-11-30,CUST-002,human,Daniil,0.25,hours,25.0,"[review] CR-02 (HP-V2) gate review and Nordwerk vs. HansePack reuse analysis; prepared Q06, Q10, and Q11 threshold and discount verification notes"

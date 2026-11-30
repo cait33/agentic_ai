@@ -1,0 +1,10 @@
+{
+  "status": "success",
+  "target_file": "quotation/pricing.py",
+  "artifact_sha256": "3f8217478bee4fd5455f43c08ca721569654456883ab5787f826345c43b34843",
+  "test_file": null,
+  "test_sha256": null,
+  "entrypoint_name": "calculate_quote",
+  "notes": "Changed the shipping calculation to use 40000 cents threshold (HP-V2 rule) and updated rule_version default to HP-V2. All other logic remains unchanged as per the brief. The shipping rule now: 1500 cents if goods net after discount < 40000 cents, else 0 cents. Rule version validation now only accepts HP-V2.",
+  "error": null
+}
