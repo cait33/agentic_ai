@@ -11,7 +11,7 @@
   "factory_dirty_at_start": true,
   "product_input_commit": "3308b87c729c029e21164a3e84c617a12e951a40",
   "product_dirty_at_start": false,
-  "product_result_commit": null,
+  "product_result_commit": "5c74278d3966c407fe271ce7f85e48cafc105374",
   "llm_provider": "ollama",
   "llm_model": "qwen3:4b",
   "llm_settings": {
@@ -78,5 +78,11 @@
   "started_at_utc": "2026-11-30T12:20:14.491061+00:00",
   "duration_seconds_incl_human_wait": 195.8224,
   "trace_file": "trace.jsonl",
-  "manual_interventions": []
+  "manual_interventions": [
+    {
+      "at_utc": "2026-11-30T12:26:55.262233+00:00",
+      "note": "Reviewed by Daniil: diff verified (shipping 1500 ct < 40000 ct net, 0 >= 40000 ct; rule_version HP-V2). Q06: 45000 net -> 0 shipping (total 45000); Q09: list 40000 but 36000 net -> 1500 shipping (total 37500); Q10: 40000 net -> 0 shipping; Q11: 38750 net -> 1500 shipping (total 40250)."
+    }
+  ],
+  "product_dirty_at_record": false
 }
