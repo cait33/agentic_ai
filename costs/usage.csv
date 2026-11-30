@@ -155,3 +155,7 @@ date,task_id,actor_type,actor,quantity,unit,credits,notes
 2026-11-30,CUST-002,human,Fatih,0.8,hours,80.0,"[delivery] HP-V2 product checks before the CR-02 run: Q01-Q14 under HP-V2 with Q06/Q09/Q10/Q11 explicit, lines/discounts unchanged, E01-E10, export/web tests on V2; web.py uses delivered rule version (product PR #14; 138 failed on V1 code as intended)"
 2026-11-30,FACTORY-S8,human,Fatih,1.05,hours,105.0,"[factory_dev] 18 mocked Factory tests for F-NEW (tests/factory/test_f_new_test_file.py), adapted to #69/#71; found 2 gaps (own test not rewritable in correction round -> fixed by Daniil #71; #71 fail-open when git fails -> fail-closed fix in product_test_file); PR #72, 75 passed; R-02 before/after table"
 2026-11-30,CUST-002,human,Fatih,0.25,hours,25.0,"[delivery] CR-02 blocker analysis (Factory blocks sys in pricing.py CLI) + product prep PR #15 (CLI moved to quotation/cli.py, +5 CLI tests); final regression on HP-V2 5c74278: 201 passed, HP-AC08 43 passed, Factory 75 passed; tag HP-V2"
+2026-11-09,FACTORY-S8,human,Caitlin,0.25,hours,25.0,"[review] checked that the Nordwerk website is still unchagned by checking git, running tests and manually checking the website"
+2026-11-09,FACTORY-S8,human,Caitlin,0.75,hours,75.0,"[delivery] created and filled out most of the session 8 evidence file"
+2026-11-09,CUST-002,human,Caitlin,0.75,hours,75.0,"[delivery] wrote the handover file"
+2026-11-09,CUST-002,human,Caitlin,0.1,hours,10.0,"[review] manually tested the web ui and json for the HP-V2 website"
