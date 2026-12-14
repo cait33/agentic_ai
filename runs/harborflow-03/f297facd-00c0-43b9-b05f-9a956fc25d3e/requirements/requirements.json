@@ -1,0 +1,22 @@
+[
+  {
+    "id": "R1",
+    "description": "Unique order identification via (customer_id, order_id) and event identification via (customer_id, event_id)",
+    "is_met": false
+  },
+  {
+    "id": "R2",
+    "description": "Event processing must validate order references within the same customer to prevent cross-customer conflicts",
+    "is_met": false
+  },
+  {
+    "id": "R3",
+    "description": "Effective status determined by maximum (event_time, event_id) with PLANNED fallback for no events",
+    "is_met": false
+  },
+  {
+    "id": "R4",
+    "description": "Exception warnings (30-89 min) and critical actions (90+ min) with human approval required",
+    "is_met": false
+  }
+]

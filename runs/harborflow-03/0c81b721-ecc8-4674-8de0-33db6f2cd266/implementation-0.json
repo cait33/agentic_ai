@@ -1,0 +1,6 @@
+{
+  "status": "existing",
+  "target_file": "harborflow/rules.py",
+  "artifact_sha256": "ea76fcf3a21ec94098ccd6be2abc069a6c71065a3d8cbcfd64999237ed14d818",
+  "notes": "verify-only run: product state not written by an agent"
+}
