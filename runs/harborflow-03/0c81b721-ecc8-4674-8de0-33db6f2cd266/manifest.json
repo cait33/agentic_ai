@@ -1,0 +1,83 @@
+{
+  "run_id": "0c81b721-ecc8-4674-8de0-33db6f2cd266",
+  "workflow_id": "0c81b721-ecc8-4674-8de0-33db6f2cd266",
+  "project_id": "harborflow-03",
+  "customer": "HarborFlow Transport Exception Management (HF-V1)",
+  "customer_task_id": "CUST-003",
+  "issue": null,
+  "product_repo": "https://github.com/franciscotbatista99/client-03-harborflow",
+  "product_path": "C:\\Users\\Utilizador\\client-03-harborflow",
+  "factory_input_commit": "7de0bf77d554292119935c846b5bb03921a7982c",
+  "factory_dirty_at_start": false,
+  "product_input_commit": "47d77afb4f7a4b02fa5e4c011522df036acc94d4",
+  "product_dirty_at_start": false,
+  "product_result_commit": "47d77afb4f7a4b02fa5e4c011522df036acc94d4",
+  "llm_provider": "ollama",
+  "llm_model": "qwen3:4b",
+  "llm_settings": {
+    "temperature": 0.0,
+    "json_mode": true,
+    "reasoning": false,
+    "max_output_tokens_implementer": 3072
+  },
+  "mode": "verify_only",
+  "implementer_mode": "python_module",
+  "po_cache": {
+    "enabled": false,
+    "hit": false,
+    "key": null
+  },
+  "agents": [
+    "qa-agent"
+  ],
+  "steps": [
+    "qa",
+    "human_gate"
+  ],
+  "correction_rounds": 0,
+  "max_correction_rounds": 2,
+  "history": [
+    {
+      "round": 0,
+      "artifact_sha256": "ea76fcf3a21ec94098ccd6be2abc069a6c71065a3d8cbcfd64999237ed14d818",
+      "qa_verdict": "approved",
+      "tests_passed": 2,
+      "tests_failed": 0
+    }
+  ],
+  "errors": [],
+  "target_file": "harborflow/rules.py",
+  "allowed_test_paths": [],
+  "final_artifact_sha256": "ea76fcf3a21ec94098ccd6be2abc069a6c71065a3d8cbcfd64999237ed14d818",
+  "generated_test_file": null,
+  "generated_test_sha256": null,
+  "criteria_product_check": {
+    "AC-01": "no_test",
+    "AC-02": "no_test",
+    "AC-03": "no_test",
+    "AC-04": "no_test",
+    "AC-05": "no_test",
+    "AC-06": "no_test",
+    "AC-07": "no_test",
+    "AC-08": "no_test"
+  },
+  "release_status": "released",
+  "release_blockers": [],
+  "agent_recommendation": "approved",
+  "human_decision": "approved",
+  "reviewer": "Francisco Batista",
+  "decided_at_utc": "2026-12-14T10:54:14.720342+00:00",
+  "agent_calls": 0,
+  "agent_credits": 0.028,
+  "token_usage_complete": true,
+  "started_at_utc": "2026-12-14T10:53:29.737324+00:00",
+  "duration_seconds_incl_human_wait": 44.987,
+  "trace_file": "trace.jsonl",
+  "manual_interventions": [
+    {
+      "at_utc": "2026-12-14T10:54:39.801075+00:00",
+      "note": "Approved HF-V1 rules in harborflow/rules.py (commit 47d77afb4f7a4b02fa5e4c011522df036acc94d4) and validated Session 09 scenarios"
+    }
+  ],
+  "product_dirty_at_record": false
+}
