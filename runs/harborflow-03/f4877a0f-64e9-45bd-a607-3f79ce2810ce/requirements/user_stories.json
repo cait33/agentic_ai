@@ -1,0 +1,54 @@
+[
+  {
+    "id": "US1",
+    "description": "As a HarborFlow operator I want to import CSV orders and JSONL carrier events so that I can track transport exceptions",
+    "acceptance_criteria": [
+      {
+        "description": "Orders and events imported without corruption"
+      },
+      {
+        "description": "Duplicate events identified and rejected with `duplicate_conflict`"
+      }
+    ],
+    "backlog_value": 75
+  },
+  {
+    "id": "US2",
+    "description": "As a HarborFlow operator I want to see real-time order status with delay warnings so that I can proactively manage exceptions",
+    "acceptance_criteria": [
+      {
+        "description": "Status updated by latest event timestamp"
+      },
+      {
+        "description": "Delay warnings (30-89 min) and critical actions (90+ min) displayed"
+      }
+    ],
+    "backlog_value": 85
+  },
+  {
+    "id": "US3",
+    "description": "As a HarborFlow operator I want to approve or reject proposed actions so that exceptions are resolved with audit trail",
+    "acceptance_criteria": [
+      {
+        "description": "Human approval/rejection creates immutable audit entries"
+      },
+      {
+        "description": "No external notifications sent after human decision"
+      }
+    ],
+    "backlog_value": 80
+  },
+  {
+    "id": "US4",
+    "description": "As a HarborFlow operator I want to handle invalid input and cross-customer references so that system remains stable",
+    "acceptance_criteria": [
+      {
+        "description": "Invalid records rejected without affecting valid data"
+      },
+      {
+        "description": "Cross-customer references rejected with `unknown_order`"
+      }
+    ],
+    "backlog_value": 70
+  }
+]

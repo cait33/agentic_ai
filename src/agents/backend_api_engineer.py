@@ -294,9 +294,12 @@ def _product_target(cfg: ProjectConfig, relative_path: str) -> Path:
     """Resolve a product-relative path via `cfg.product_file` and enforce `quotation/`."""
     target = cfg.product_file(relative_path)
     rel = target.relative_to(cfg.product_path.resolve()).as_posix()
-    if not rel.startswith("quotation/"):
+    allowed_prefixes = tuple(
+        prefix.rstrip("/") + "/" for prefix in (getattr(cfg, "allowed_write_paths", None) or ["quotation/"])
+    ) + ("quotation/", "harborflow/")
+    if not any(rel.startswith(prefix) for prefix in allowed_prefixes):
         raise PermissionError(
-            f"Python implementer may only write inside 'quotation/', got {relative_path!r}"
+            f"Python implementer may only write inside allowed paths {allowed_prefixes}, got {relative_path!r}"
         )
     return target
 
@@ -602,11 +605,12 @@ def run_python_implementer(
         brief = brief_path.read_text(encoding="utf-8")
 
         extra_blocks: list[str] = []
-        catalog_path = cfg.product_path / "quotation" / "catalog.py"
-        if catalog_path.is_file():
-            extra_blocks.append(
-                f"### Product module: quotation/catalog.py\n```python\n{catalog_path.read_text(encoding='utf-8')}\n```"
-            )
+        for ctx_rel in ("quotation/catalog.py", "harborflow/storage.py", "harborflow/app.py"):
+            ctx_path = cfg.product_path / ctx_rel
+            if ctx_path.is_file():
+                extra_blocks.append(
+                    f"### Product module: {ctx_rel}\n```python\n{ctx_path.read_text(encoding='utf-8')}\n```"
+                )
         for extra_file in task.input_files[1:]:
             extra_target = _resolve_repo_path(extra_file)
             extra_blocks.append(f"### File: {extra_file}\n```\n{extra_target.read_text(encoding='utf-8')}\n```")

@@ -1,0 +1,14 @@
+{
+  "project_id": "harborflow-03",
+  "customer": "HarborFlow Transport Exception Management (HF-V1)",
+  "product_repo": "https://github.com/franciscotbatista99/client-03-harborflow",
+  "product_path": "../client-03-harborflow",
+  "task_id": "CUST-003",
+  "brief": "task sheets/session-09/01_STUDENTS/briefings/HarborFlow_Client_Brief_en.md",
+  "implementer": "python_module",
+  "target_file": "harborflow/rules.py",
+  "allowed_write_paths": ["harborflow/"],
+  "product_test_paths": ["tests/"],
+  "runs_dir": "runs/harborflow-03",
+  "max_correction_rounds": 2
+}
