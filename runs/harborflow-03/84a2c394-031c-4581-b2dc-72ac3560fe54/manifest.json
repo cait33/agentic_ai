@@ -1,0 +1,15 @@
+{
+  "run_id": "84a2c394-031c-4581-b2dc-72ac3560fe54",
+  "task_id": "CUST-003",
+  "project_id": "harborflow-03",
+  "product_repo": "https://github.com/franciscotbatista99/client-03-harborflow",
+  "product_path": "C:\\Users\\Utilizador\\client-03-harborflow",
+  "product_result_commit": "47d77afb4f7a4b02fa5e4c011522df036acc94d4",
+  "product_dirty_at_record": false,
+  "manual_interventions": [
+    {
+      "at_utc": "2026-12-14T10:46:35.086712+00:00",
+      "note": "Allowed harborflow/ write path in backend_api_engineer.py and implemented HF-V1 rules in harborflow/rules.py (commit 47d77afb4f7a4b02fa5e4c011522df036acc94d4) after qwen3:4b returned empty code"
+    }
+  ]
+}

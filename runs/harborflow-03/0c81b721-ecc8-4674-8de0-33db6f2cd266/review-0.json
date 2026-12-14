@@ -1,0 +1,19 @@
+{
+  "task_id": "CUST-003",
+  "workflow_id": "0c81b721-ecc8-4674-8de0-33db6f2cd266",
+  "run_id": "0c81b721-ecc8-4674-8de0-33db6f2cd266",
+  "round": 0,
+  "reviewer": "Francisco Batista",
+  "decision": "approved",
+  "comment": "sehr gut",
+  "visually_checked": true,
+  "reviewed_file": "harborflow/rules.py",
+  "reviewed_artifact_sha256": "ea76fcf3a21ec94098ccd6be2abc069a6c71065a3d8cbcfd64999237ed14d818",
+  "tested_source_commit": "47d77afb4f7a4b02fa5e4c011522df036acc94d4",
+  "agent_recommendation": "approved",
+  "current_artifact_sha256": "ea76fcf3a21ec94098ccd6be2abc069a6c71065a3d8cbcfd64999237ed14d818",
+  "release_status": "released",
+  "release_blockers": [],
+  "identity_assurance": "self_declared_course_review",
+  "decided_at_utc": "2026-12-14T10:54:14.720342+00:00"
+}
