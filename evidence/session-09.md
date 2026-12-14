@@ -45,11 +45,46 @@
 
 ## 5. Measurement and cost
 
-- Ledger link (all human/agent/CI, failed attempts incl.): `...`.
-- Exact CI-run list and count checked against GitHub: `...`.
-- Unknown cost categories and **known partial sum** (do not claim a complete total): `...`.
-- Baseline/experiment input/model/criteria/quality/rework/costs (if due): `...`.
-- Reuse vs new client-specific effort: `...`.
+- **Ledger:** [`costs/usage.csv`](../costs/usage.csv), rows dated 2026-12-14 (task IDs `CUST-003`, `FACTORY-S9`).
+- **CI runs (1 credit each, failures included; checked on GitHub Actions at 12:31):**
+  - Factory `cait33/agentic_ai`: CI #189–#201 → 13 runs, 0 failed (#201 in progress at 12:31). After 12:31: [TBD 14:30].
+  - Product `client-03-harborflow`: CI #1–#6 → 6 runs, 4 failed (#1, #2, #5, #6: HF tests red on the `rules.py` stub, expected), 2 passed (#3, #4). After 12:31: [TBD 14:30].
+- **Agent calls (from traces):**
+  - PO runs `d100a9d7` (1.4576) and `735703b2` (1.4110).
+  - Factory runs `f4877a0f` (2.7191), `f297facd` (0.0006), `84a2c394` (1.9564), `0c81b721` (0.0280).
+  - Total: 4 LLM calls, 7.57 credits.
+- **Human hours recorded so far:** Francisco 1.05 h, Rafael 2.0 h, Fatih 1.4 h = 4.45 h (445 credits). Daniil, Caitlin: [TBD].
+- **Unknown costs and known partial sum:** Daniil and Caitlin hours (`unknown` until recorded); CI runs after 12:31 ([TBD]). Known partial sum at 12:49: 445 human + 7.57 agent + 19 CI = **471.57 credits (partial, not a complete total)**.
+- **Project-switch measurement (C1):** start commits Factory `9d3905c` (10:09) and product `6936a04` (10:33); result commits [TBD at freeze]. Iterations: 2 PO runs (run 1 changes requested), 4 Factory runs (`f4877a0f` blocked by `quotation/` write path, `f297facd` error, `84a2c394` invalid output → `rules.py` implemented manually, `0c81b721` verify-only released).
+- **Baseline/experiment:** not due in S9.
+- **Reuse vs new client-specific effort:** [Daniil].
+
+### Session 09 actuals (as of 12:54; rows in `costs/usage.csv`)
+
+| Category | Who | Quantity | Credits |
+|---|---|---|---|
+| Customer delivery `CUST-003`: S9 analysis, product repo + collaborators, customer issue #1, Factory brief `brief-t9.md`, 2 PO runs | Francisco | 0.8 h | 80.00 |
+| Review `CUST-003`: PO runs 1+2 (changes requested → accepted), PR with evidence | Francisco | 0.25 h | 25.00 |
+| Customer delivery `CUST-003`: product repo setup (fixtures, CI, FastAPI skeleton, HF-V1 stub), `rules.py` (47d77af) | Rafael | 1.0 h | 100.00 |
+| Factory development `FACTORY-S9`: write-path guard, run 84a2c394, A3 security check | Rafael | 1.0 h | 100.00 |
+| Customer delivery `CUST-003`: HF-V1 product tests (product PR #2) + CI fix (product PR #3) | Fatih | 0.9 h | 90.00 |
+| Factory development `FACTORY-S9`: HarborFlow Factory tests A3/A4 (PR #84) | Fatih | 0.5 h | 50.00 |
+| Daniil, Caitlin | – | unknown | unknown |
+| Agents `CUST-003`: PO runs `d100a9d7` + `735703b2` | – | 2 LLM calls | 2.87 |
+| Agents `CUST-003`: Factory runs `f4877a0f`, `f297facd`, `84a2c394`, `0c81b721` | – | 2 LLM calls | 4.70 |
+| CI: Factory #189–#201 + product #1–#6 (until 12:31) | – | 19 runs | 19.00 |
+
+### Budget S9–S12 (C4)
+
+| Session | Planned scope | Budget (credits) |
+|---|---|---|
+| S9 | Project switch to HarborFlow, HF-V1 vertical slice | 1,200 |
+| S10 | Persistence, browser UI, human decisions + audit, release candidate | 1,200 |
+| S11 | CR-03 / HF-V2 and Factory experiment | 1,000 |
+| S12 | Unknown partner change, blind acceptance, Factory Passport (incl. reserve) | 1,300 |
+| **Total** | | **4,700** |
+
+Basis: S6–S8 averaged about 940 credits per session, and more than 95 % of it was human time. Agent calls cost under 1 %. The bottleneck is human review and coordination: today two parallel versions of `harborflow-03.json`, `backend_api_engineer.py` and `session-09.md` caused merge conflicts. The main risk is that the small model (`qwen3:4b`) returned empty or invalid code (`84a2c394`), which leads to manual rework. Credits are a course abstraction; no cash ROI is claimed.
 
 ## 6. Next steps (maximum three)
 
