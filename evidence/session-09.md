@@ -4,8 +4,8 @@
 
 ## 1. Product and Factory identity
 
-- Product repository: https://github.com/franciscotbatista99/client-03-harborflow, input SHA `...`, delivered SHA `...`, released tag `...`, Git worktree clean `yes/no`.
-- Factory repository: https://github.com/cait33/agentic_ai, input SHA `...`, output SHA `...`, configuration file `...`, clean worktree `yes/no`.
+- Product repository: https://github.com/franciscotbatista99/client-03-harborflow, input SHA `6936a04`, delivered SHA `TODO`, Git worktree clean `yes`.
+- Factory repository: https://github.com/cait33/agentic_ai, input SHA `d786827`, output SHA `94e2ae0`, clean worktree `yes`.
 - Previous customer 01 / 02 freeze commits: f1575ad / 9a8c1f2; evidence they remain unchanged (checked by Caitlin, 10:58):
     01: commit SHA unchanged
         From a fresh checkout:
@@ -15,7 +15,7 @@
         From a fresh checkout:
             Manual test using python -m quotation.web - page loads and calculates correctly, is unchanged
             Product tests using python -m pytest - 201 passed in 2.10s
-- Customer issue and explicit acceptance criteria: `URL`, `HF-AC...`.
+- Customer issue and explicit acceptance criteria: `https://github.com/franciscotbatista99/client-03-harborflow/issues/1`, `HF-V1`.
 
 ## 2. Real agent/human chain
 
@@ -70,7 +70,9 @@
 | Customer delivery `CUST-003`: HF-V1 product tests (product PR #2) + CI fix (product PR #3) | Fatih | 0.9 h | 90.00 |
 | Factory development `FACTORY-S9`: HarborFlow Factory tests A3/A4 (PR #84) | Fatih | 0.5 h | 50.00 |
 | Customer delivery `CUST-003`: final regression `c52d93c` (63 passed) + Factory `c40945c` (94 passed) + public smoke test (2 passed), PR #87 | Fatih | 0.3 h | 30.00 |
-| Daniil, Caitlin | – | unknown | unknown |
+| Review `FACTORY-S9`: Confirmed with a fresh checkout that Client 1 and 2 products are unchanged | Caitlin | 0.3 h | 30.00 |
+| Customer delivery `CUST-003`: Built CSV and JSONL import tool | Caitlin | 1.25 h | 125.00 |
+| Review `CUST-003`: Manually tested import tool | Caitlin | 0.3 h | 30.00 |
 | Agents `CUST-003`: PO runs `d100a9d7` + `735703b2` | – | 2 LLM calls | 2.87 |
 | Agents `CUST-003`: Factory runs `f4877a0f`, `f297facd`, `84a2c394`, `0c81b721` | – | 2 LLM calls | 4.70 |
 | CI: Factory #189–#201 + product #1–#6 (until 12:31) | – | 19 runs | 19.00 |
@@ -86,9 +88,3 @@
 | **Total** | | **4,700** |
 
 Basis: S6–S8 averaged about 940 credits per session, and more than 95 % of it was human time. Agent calls cost under 1 %. The bottleneck is human review and coordination: today two parallel versions of `harborflow-03.json`, `backend_api_engineer.py` and `session-09.md` caused merge conflicts. The main risk is that the small model (`qwen3:4b`) returned empty or invalid code (`84a2c394`), which leads to manual rework. Credits are a course abstraction; no cash ROI is claimed.
-
-## 6. Next steps (maximum three)
-
-1. `...`
-2. `...`
-3. `...`
