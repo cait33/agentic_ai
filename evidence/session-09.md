@@ -1,11 +1,11 @@
 # Session 09 – Customer 03 HarborFlow
 
-**Team:** 2 | **Session/date:** 14/12/2026 | **Freeze (Europe/Berlin):** TODO
+**Team:** 2 | **Session/date:** 14/12/2026 | **Freeze (Europe/Berlin):** 15:30
 
 ## 1. Product and Factory identity
 
-- Product repository: https://github.com/franciscotbatista99/client-03-harborflow, input SHA `6936a04`, delivered SHA `TODO`, Git worktree clean `yes`.
-- Factory repository: https://github.com/cait33/agentic_ai, input SHA `d786827`, output SHA `TODO`, clean worktree `yes`.
+- Product repository: https://github.com/franciscotbatista99/client-03-harborflow, input SHA `6936a04`, delivered SHA `7c4a87c`, Git worktree clean `yes`.
+- Factory repository: https://github.com/cait33/agentic_ai, input SHA `d786827`, output SHA `dd8841b`, clean worktree `yes`.
 - Previous customer 01 / 02 freeze commits: f1575ad / 9a8c1f2; evidence they remain unchanged (checked by Caitlin, 10:58):
     01: commit SHA unchanged
         From a fresh checkout:
